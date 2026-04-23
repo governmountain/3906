@@ -30,11 +30,13 @@
   --uc-text-color-placeholder: #c8c9cc;
   --uc-text-color-disabled: #c8c9cc;
   
+  --uc-text-inverse: #ffffff;
   --uc-white: #ffffff;
   --uc-black: #000000;
   
   --uc-background: #f7f8fa;
   --uc-background-light: #fafafa;
+  --uc-background-elevated: #ffffff;
   --uc-active-color: #f2f3f5;
   
   --uc-border-color: #ebedf0;
@@ -43,6 +45,12 @@
   --uc-box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   --uc-box-shadow-light: 0 2px 8px rgba(0, 0, 0, 0.05);
   --uc-box-shadow-dark: 0 4px 16px rgba(0, 0, 0, 0.15);
+  
+  --uc-card-background: var(--uc-background-elevated);
+  --uc-card-border-color: var(--uc-border-color);
+  
+  --uc-overlay-color: rgba(0, 0, 0, 0.08);
+  --uc-overlay-color-hover: rgba(0, 0, 0, 0.12);
   
   --uc-radius-sm: 4px;
   --uc-radius-md: 8px;
@@ -94,6 +102,8 @@
   --uc-disabled-color: #c8c9cc;
   --uc-disabled-background: #f7f8fa;
   
+  --uc-overlay-background: rgba(0, 0, 0, 0.7);
+  
   --uc-button-height-large: 50px;
   --uc-button-height-normal: 44px;
   --uc-button-height-small: 32px;
@@ -131,4 +141,91 @@
   --uc-cell-required-color: var(--uc-danger-color);
   --uc-cell-disabled-color: var(--uc-text-color-3);
   --uc-cell-disabled-background: var(--uc-background);
+}
+
+.uc-theme-dark,
+.dark {
+  --uc-text-color: #f7f8fa;
+  --uc-text-color-2: #cfd0d3;
+  --uc-text-color-3: #646566;
+  --uc-text-color-placeholder: #4c4d50;
+  --uc-text-color-disabled: #646566;
+  
+  --uc-text-inverse: #1a1a1a;
+  
+  --uc-background: #0d0d0d;
+  --uc-background-light: #141414;
+  --uc-background-elevated: #1a1a1a;
+  --uc-active-color: #2a2a2a;
+  
+  --uc-border-color: #2a2a2a;
+  --uc-border-color-light: #1f1f1f;
+  
+  --uc-box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --uc-box-shadow-light: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --uc-box-shadow-dark: 0 4px 16px rgba(0, 0, 0, 0.7);
+  
+  --uc-card-background: #1a1a1a;
+  --uc-card-border-color: #2a2a2a;
+  
+  --uc-disabled-color: #646566;
+  --uc-disabled-background: #1a1a1a;
+  
+  --uc-overlay-background: rgba(0, 0, 0, 0.85);
+  
+  --uc-overlay-color: rgba(255, 255, 255, 0.08);
+  --uc-overlay-color-hover: rgba(255, 255, 255, 0.12);
+  
+  --uc-primary-color-light: rgba(25, 137, 250, 0.2);
+  --uc-success-color-light: rgba(7, 193, 96, 0.2);
+  --uc-warning-color-light: rgba(255, 151, 106, 0.2);
+  --uc-danger-color-light: rgba(238, 10, 36, 0.2);
+  --uc-info-color-light: rgba(96, 98, 102, 0.2);
+  
+  --uc-cell-background: #1e1e1e;
+  --uc-cell-disabled-background: #141414;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.uc-theme-light) {
+    --uc-text-color: #f7f8fa;
+    --uc-text-color-2: #cfd0d3;
+    --uc-text-color-3: #646566;
+    --uc-text-color-placeholder: #4c4d50;
+    --uc-text-color-disabled: #646566;
+    
+    --uc-text-inverse: #1a1a1a;
+    
+    --uc-background: #0d0d0d;
+    --uc-background-light: #141414;
+    --uc-background-elevated: #1a1a1a;
+    --uc-active-color: #2a2a2a;
+    
+    --uc-border-color: #2a2a2a;
+    --uc-border-color-light: #1f1f1f;
+    
+    --uc-box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    --uc-box-shadow-light: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --uc-box-shadow-dark: 0 4px 16px rgba(0, 0, 0, 0.7);
+    
+    --uc-card-background: #1a1a1a;
+    --uc-card-border-color: #2a2a2a;
+    
+    --uc-disabled-color: #646566;
+    --uc-disabled-background: #1a1a1a;
+    
+    --uc-overlay-background: rgba(0, 0, 0, 0.85);
+    
+    --uc-overlay-color: rgba(255, 255, 255, 0.08);
+    --uc-overlay-color-hover: rgba(255, 255, 255, 0.12);
+    
+    --uc-primary-color-light: rgba(25, 137, 250, 0.2);
+    --uc-success-color-light: rgba(7, 193, 96, 0.2);
+    --uc-warning-color-light: rgba(255, 151, 106, 0.2);
+    --uc-danger-color-light: rgba(238, 10, 36, 0.2);
+    --uc-info-color-light: rgba(96, 98, 102, 0.2);
+    
+    --uc-cell-background: #1e1e1e;
+    --uc-cell-disabled-background: #141414;
+  }
 }
