@@ -1,0 +1,100 @@
+@mixin hairline($direction: all) {
+  position: relative;
+  
+  @if $direction == all {
+    &::before {
+      position: absolute;
+      box-sizing: border-box;
+      content: ' ';
+      pointer-events: none;
+      top: -50%;
+      right: -50%;
+      bottom: -50%;
+      left: -50%;
+      border: 0 solid var(--uc-border-color);
+      transform: scale(0.5);
+      border-width: 1px;
+    }
+  } @else if $direction == top {
+    &::before {
+      position: absolute;
+      box-sizing: border-box;
+      content: ' ';
+      pointer-events: none;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background-color: var(--uc-border-color);
+      transform: scaleY(0.5);
+      transform-origin: 0 0;
+    }
+  } @else if $direction == bottom {
+    &::after {
+      position: absolute;
+      box-sizing: border-box;
+      content: ' ';
+      pointer-events: none;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background-color: var(--uc-border-color);
+      transform: scaleY(0.5);
+      transform-origin: 0 100%;
+    }
+  } @else if $direction == left {
+    &::before {
+      position: absolute;
+      box-sizing: border-box;
+      content: ' ';
+      pointer-events: none;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 1px;
+      background-color: var(--uc-border-color);
+      transform: scaleX(0.5);
+      transform-origin: 0 0;
+    }
+  } @else if $direction == right {
+    &::after {
+      position: absolute;
+      box-sizing: border-box;
+      content: ' ';
+      pointer-events: none;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 1px;
+      background-color: var(--uc-border-color);
+      transform: scaleX(0.5);
+      transform-origin: 100% 0;
+    }
+  }
+}
+
+@mixin hairline-remove($direction: all) {
+  @if $direction == all {
+    &::before,
+    &::after {
+      display: none;
+    }
+  } @else if $direction == top {
+    &::before {
+      display: none;
+    }
+  } @else if $direction == bottom {
+    &::after {
+      display: none;
+    }
+  } @else if $direction == left {
+    &::before {
+      display: none;
+    }
+  } @else if $direction == right {
+    &::after {
+      display: none;
+    }
+  }
+}
