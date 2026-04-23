@@ -45,6 +45,32 @@ export interface UseThemeReturn {
   systemTheme: Ref<Theme>
 }
 
+export type Locale = 'zh-CN' | 'en-US'
+
+export interface LocaleMessages {
+  [key: string]: string | LocaleMessages
+}
+
+export interface UseLocaleOptions {
+  initialLocale?: Locale
+  storageKey?: string
+}
+
+export interface UseLocaleReturn {
+  currentLocale: Ref<Locale>
+  messages: Ref<Record<Locale, LocaleMessages>>
+  t: (key: string, params?: Record<string, string | number>) => string
+  setLocale: (locale: Locale) => void
+  getLocale: () => Locale
+  addMessages: (locale: Locale, newMessages: LocaleMessages) => void
+  mergeMessages: (locale: Locale, newMessages: LocaleMessages) => void
+}
+
+export interface LocaleConfig {
+  locale: Locale
+  messages: Partial<Record<Locale, LocaleMessages>>
+}
+
 export interface ComponentInstance {
   $el: HTMLElement
 }
@@ -55,6 +81,7 @@ export interface UniComponentsConfig {
   size?: ComponentSize
   type?: ComponentType
   theme?: ThemeMode
+  locale?: Locale
 }
 
 export interface UniComponentsPluginOptions extends Partial<UniComponentsConfig> {}

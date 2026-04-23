@@ -2,44 +2,69 @@
   <div class="app">
     <header class="app-header">
       <div class="app-header-content">
-        <div>
-          <h1 class="app-title">uni-components</h1>
-          <p class="app-subtitle">基于 Vue3 + TypeScript 的 uni-app 组件库</p>
+        <div class="app-header-left">
+          <h1 class="app-title">{{ t('example.title') }}</h1>
+          <p class="app-subtitle">{{ t('example.subtitle') }}</p>
         </div>
-        <div class="theme-switcher">
-          <div class="theme-mode">
-            <span class="theme-mode-label">当前模式：</span>
-            <span class="theme-mode-value">{{ modeLabel }}</span>
+        <div class="app-header-right">
+          <div class="language-switcher">
+            <div class="language-mode">
+              <span class="language-mode-label">{{ t('example.language.current') }}</span>
+              <span class="language-mode-value">{{ languageLabel }}</span>
+            </div>
+            <div class="language-buttons">
+              <uc-button
+                :type="currentLocale === 'zh-CN' ? 'primary' : 'default'"
+                size="small"
+                @click="handleLanguageChange('zh-CN')"
+              >
+                🇨🇳 简体中文
+              </uc-button>
+              <uc-button
+                :type="currentLocale === 'en-US' ? 'primary' : 'default'"
+                size="small"
+                @click="handleLanguageChange('en-US')"
+              >
+                🇺🇸 English
+              </uc-button>
+            </div>
           </div>
-          <div class="theme-buttons">
-            <uc-button
-              :type="mode === 'light' ? 'primary' : 'default'"
-              size="small"
-              @click="setMode('light')"
-            >
-              🌞 浅色
-            </uc-button>
-            <uc-button
-              :type="mode === 'dark' ? 'primary' : 'default'"
-              size="small"
-              @click="setMode('dark')"
-            >
-              🌙 深色
-            </uc-button>
-            <uc-button
-              :type="mode === 'auto' ? 'primary' : 'default'"
-              size="small"
-              @click="setMode('auto')"
-            >
-              🔄 跟随系统
-            </uc-button>
-            <uc-button
-              type="warning"
-              size="small"
-              @click="toggle"
-            >
-              快速切换
-            </uc-button>
+          
+          <div class="theme-switcher">
+            <div class="theme-mode">
+              <span class="theme-mode-label">{{ t('example.theme.currentMode') }}</span>
+              <span class="theme-mode-value">{{ themeModeLabel }}</span>
+            </div>
+            <div class="theme-buttons">
+              <uc-button
+                :type="mode === 'light' ? 'primary' : 'default'"
+                size="small"
+                @click="handleThemeModeChange('light')"
+              >
+                🌞 {{ t('example.theme.light') }}
+              </uc-button>
+              <uc-button
+                :type="mode === 'dark' ? 'primary' : 'default'"
+                size="small"
+                @click="handleThemeModeChange('dark')"
+              >
+                🌙 {{ t('example.theme.dark') }}
+              </uc-button>
+              <uc-button
+                :type="mode === 'auto' ? 'primary' : 'default'"
+                size="small"
+                @click="handleThemeModeChange('auto')"
+              >
+                🔄 {{ t('example.theme.auto') }}
+              </uc-button>
+              <uc-button
+                type="warning"
+                size="small"
+                @click="handleThemeToggle"
+              >
+                ⚡ {{ t('example.theme.quickSwitch') }}
+              </uc-button>
+            </div>
           </div>
         </div>
       </div>
@@ -48,111 +73,116 @@
     <main class="app-main">
       <section class="demo-section">
         <h2 class="demo-title">
-          Button 按钮
+          {{ t('example.demo.buttonType') }}
           <span class="demo-badge" :class="{ 'demo-badge--dark': isDark }">
-            {{ isDark ? '暗黑模式' : '浅色模式' }}
+            {{ isDark ? t('example.theme.badge.dark') : t('example.theme.badge.light') }}
           </span>
         </h2>
         
         <div class="demo-group">
-          <h3 class="demo-group-title">按钮类型</h3>
+          <h3 class="demo-group-title">{{ t('example.demo.buttonType') }}</h3>
           <div class="demo-row">
-            <uc-button type="primary">主要按钮</uc-button>
-            <uc-button type="success">成功按钮</uc-button>
-            <uc-button type="warning">警告按钮</uc-button>
-            <uc-button type="danger">危险按钮</uc-button>
-            <uc-button type="info">信息按钮</uc-button>
-            <uc-button type="default">默认按钮</uc-button>
+            <uc-button type="primary">{{ t('example.button.primary') }}</uc-button>
+            <uc-button type="success">{{ t('example.button.success') }}</uc-button>
+            <uc-button type="warning">{{ t('example.button.warning') }}</uc-button>
+            <uc-button type="danger">{{ t('example.button.danger') }}</uc-button>
+            <uc-button type="info">{{ t('example.button.info') }}</uc-button>
+            <uc-button type="default">{{ t('example.button.default') }}</uc-button>
           </div>
         </div>
         
         <div class="demo-group">
-          <h3 class="demo-group-title">朴素按钮</h3>
+          <h3 class="demo-group-title">{{ t('example.demo.plainButton') }}</h3>
           <div class="demo-row">
-            <uc-button type="primary" plain>朴素按钮</uc-button>
-            <uc-button type="success" plain>成功按钮</uc-button>
-            <uc-button type="warning" plain>警告按钮</uc-button>
-            <uc-button type="danger" plain>危险按钮</uc-button>
+            <uc-button type="primary" plain>{{ t('example.button.plain') }}</uc-button>
+            <uc-button type="success" plain>{{ t('example.button.success') }}</uc-button>
+            <uc-button type="warning" plain>{{ t('example.button.warning') }}</uc-button>
+            <uc-button type="danger" plain>{{ t('example.button.danger') }}</uc-button>
           </div>
         </div>
         
         <div class="demo-group">
-          <h3 class="demo-group-title">文字按钮</h3>
+          <h3 class="demo-group-title">{{ t('example.demo.textButton') }}</h3>
           <div class="demo-row">
-            <uc-button type="primary" text>文字按钮</uc-button>
-            <uc-button type="success" text>成功按钮</uc-button>
-            <uc-button type="danger" text>危险按钮</uc-button>
+            <uc-button type="primary" text>{{ t('example.button.text') }}</uc-button>
+            <uc-button type="success" text>{{ t('example.button.success') }}</uc-button>
+            <uc-button type="danger" text>{{ t('example.button.danger') }}</uc-button>
           </div>
         </div>
         
         <div class="demo-group">
-          <h3 class="demo-group-title">按钮尺寸</h3>
+          <h3 class="demo-group-title">{{ t('example.demo.buttonSize') }}</h3>
           <div class="demo-row">
-            <uc-button type="primary" size="large">大号按钮</uc-button>
-            <uc-button type="primary" size="normal">普通按钮</uc-button>
-            <uc-button type="primary" size="small">小型按钮</uc-button>
-            <uc-button type="primary" size="mini">迷你按钮</uc-button>
+            <uc-button type="primary" size="large">{{ t('example.button.large') }}</uc-button>
+            <uc-button type="primary" size="normal">{{ t('example.button.normal') }}</uc-button>
+            <uc-button type="primary" size="small">{{ t('example.button.small') }}</uc-button>
+            <uc-button type="primary" size="mini">{{ t('example.button.mini') }}</uc-button>
           </div>
         </div>
         
         <div class="demo-group">
-          <h3 class="demo-group-title">禁用状态</h3>
+          <h3 class="demo-group-title">{{ t('example.demo.disabledState') }}</h3>
           <div class="demo-row">
-            <uc-button type="primary" disabled>禁用状态</uc-button>
-            <uc-button type="success" disabled>禁用状态</uc-button>
-            <uc-button type="primary" plain disabled>禁用状态</uc-button>
-            <uc-button type="primary" text disabled>禁用状态</uc-button>
+            <uc-button type="primary" disabled>{{ t('example.button.disabled') }}</uc-button>
+            <uc-button type="success" disabled>{{ t('example.button.disabled') }}</uc-button>
+            <uc-button type="primary" plain disabled>{{ t('example.button.disabled') }}</uc-button>
+            <uc-button type="primary" text disabled>{{ t('example.button.disabled') }}</uc-button>
           </div>
         </div>
         
         <div class="demo-group">
-          <h3 class="demo-group-title">加载状态</h3>
+          <h3 class="demo-group-title">{{ t('example.demo.loadingState') }}</h3>
           <div class="demo-row">
-            <uc-button type="primary" loading>加载中</uc-button>
-            <uc-button type="success" loading loading-text="加载中...">加载中</uc-button>
-          </div>
-        </div>
-        
-        <div class="demo-group">
-          <h3 class="demo-group-title">按钮形状</h3>
-          <div class="demo-row">
-            <uc-button type="primary" square>方形按钮</uc-button>
-            <uc-button type="primary" round>圆角按钮</uc-button>
-          </div>
-        </div>
-        
-        <div class="demo-group">
-          <h3 class="demo-group-title">块级按钮</h3>
-          <uc-button type="primary" block>块级按钮</uc-button>
-        </div>
-        
-        <div class="demo-group">
-          <h3 class="demo-group-title">自定义颜色</h3>
-          <div class="demo-row">
-            <uc-button color="#7232dd">单色按钮</uc-button>
-            <uc-button color="#7232dd" plain>单色按钮</uc-button>
-            <uc-button color="linear-gradient(to right, #ff6034, #ee0a24)">
-              渐变色按钮
+            <uc-button type="primary" loading>{{ t('example.button.loading') }}</uc-button>
+            <uc-button type="success" loading :loading-text="t('example.button.loadingText')">
+              {{ t('example.button.loading') }}
             </uc-button>
           </div>
         </div>
         
         <div class="demo-group">
-          <h3 class="demo-group-title">虚线边框</h3>
+          <h3 class="demo-group-title">{{ t('example.demo.buttonShape') }}</h3>
           <div class="demo-row">
-            <uc-button type="primary" dashed plain>虚线按钮</uc-button>
-            <uc-button type="default" dashed>虚线按钮</uc-button>
+            <uc-button type="primary" square>{{ t('example.button.square') }}</uc-button>
+            <uc-button type="primary" round>{{ t('example.button.round') }}</uc-button>
+          </div>
+        </div>
+        
+        <div class="demo-group">
+          <h3 class="demo-group-title">{{ t('example.demo.blockButton') }}</h3>
+          <uc-button type="primary" block>{{ t('example.button.block') }}</uc-button>
+        </div>
+        
+        <div class="demo-group">
+          <h3 class="demo-group-title">{{ t('example.demo.customColor') }}</h3>
+          <div class="demo-row">
+            <uc-button color="#7232dd">{{ t('example.button.customColor') }}</uc-button>
+            <uc-button color="#7232dd" plain>{{ t('example.button.customColor') }}</uc-button>
+            <uc-button color="linear-gradient(to right, #ff6034, #ee0a24)">
+              {{ t('example.button.gradient') }}
+            </uc-button>
+          </div>
+        </div>
+        
+        <div class="demo-group">
+          <h3 class="demo-group-title">{{ t('example.demo.dashedBorder') }}</h3>
+          <div class="demo-row">
+            <uc-button type="primary" dashed plain>{{ t('example.button.dashed') }}</uc-button>
+            <uc-button type="default" dashed>{{ t('example.button.dashed') }}</uc-button>
           </div>
         </div>
       </section>
     </main>
     
     <footer class="app-footer">
-      <p>支持平台：APP、H5、微信小程序、支付宝小程序、钉钉小程序</p>
-      <p>技术栈：Vue 3 + TypeScript + Vite</p>
+      <p>{{ t('example.footer.platform') }}</p>
+      <p>{{ t('example.footer.tech') }}</p>
       <p class="theme-info">
-        系统主题：{{ systemTheme === 'dark' ? '🌙 深色' : '🌞 浅色' }} |
-        生效主题：{{ currentTheme === 'dark' ? '🌙 深色' : '🌞 浅色' }}
+        {{ t('example.footer.themeInfo.system') }}
+        {{ systemTheme === 'dark' ? '🌙 ' + t('example.footer.themeInfo.dark') : '🌞 ' + t('example.footer.themeInfo.light') }}
+        |
+        {{ t('example.footer.themeInfo.active') }}
+        {{ currentTheme === 'dark' ? '🌙 ' + t('example.footer.themeInfo.dark') : '🌞 ' + t('example.footer.themeInfo.light') }}
       </p>
     </footer>
   </div>
@@ -161,28 +191,56 @@
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
 import { useTheme } from '@/composables'
+import { useLocale, type Locale } from '@/hooks'
 
 const {
   mode,
   currentTheme,
   isDark,
-  isLight,
   setMode,
-  toggle,
+  toggle: toggleTheme,
   initTheme,
   systemTheme
 } = useTheme({
   initialMode: 'light'
 })
 
-const modeLabel = computed(() => {
-  const labels: Record<string, string> = {
-    light: '浅色模式',
-    dark: '深色模式',
-    auto: '跟随系统'
-  }
-  return labels[mode.value] || '浅色模式'
+const {
+  currentLocale,
+  t,
+  setLocale
+} = useLocale({
+  initialLocale: 'zh-CN'
 })
+
+const themeModeLabel = computed(() => {
+  const labels: Record<string, string> = {
+    light: t('example.theme.light'),
+    dark: t('example.theme.dark'),
+    auto: t('example.theme.auto')
+  }
+  return labels[mode.value] || t('example.theme.light')
+})
+
+const languageLabel = computed(() => {
+  const labels: Record<string, string> = {
+    'zh-CN': t('example.language.zhCN'),
+    'en-US': t('example.language.enUS')
+  }
+  return labels[currentLocale.value] || t('example.language.zhCN')
+})
+
+const handleThemeModeChange = (newMode: 'light' | 'dark' | 'auto') => {
+  setMode(newMode)
+}
+
+const handleThemeToggle = () => {
+  toggleTheme()
+}
+
+const handleLanguageChange = (locale: Locale) => {
+  setLocale(locale)
+}
 
 onMounted(() => {
   initTheme()
@@ -209,13 +267,25 @@ onMounted(() => {
 }
 
 .app-header-content {
-  max-width: 800px;
+  max-width: 900px;
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 24px;
+  gap: 32px;
   flex-wrap: wrap;
+}
+
+.app-header-left {
+  flex: 1;
+  min-width: 280px;
+}
+
+.app-header-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 320px;
 }
 
 .app-title {
@@ -232,6 +302,7 @@ onMounted(() => {
   text-align: left;
 }
 
+.language-switcher,
 .theme-switcher {
   background: rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(10px);
@@ -244,21 +315,25 @@ onMounted(() => {
   }
 }
 
+.language-mode,
 .theme-mode {
   margin-bottom: 12px;
   text-align: left;
 }
 
+.language-mode-label,
 .theme-mode-label {
   font-size: 12px;
   opacity: 0.8;
 }
 
+.language-mode-value,
 .theme-mode-value {
   font-size: 12px;
   font-weight: var(--uc-font-weight-bold);
 }
 
+.language-buttons,
 .theme-buttons {
   display: flex;
   gap: 8px;
@@ -350,10 +425,15 @@ onMounted(() => {
   opacity: 0.8;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .app-header-content {
     flex-direction: column;
     align-items: stretch;
+  }
+  
+  .app-header-left,
+  .app-header-right {
+    min-width: unset;
   }
   
   .app-title,
@@ -361,10 +441,12 @@ onMounted(() => {
     text-align: center;
   }
   
+  .language-buttons,
   .theme-buttons {
     justify-content: center;
   }
   
+  .language-mode,
   .theme-mode {
     text-align: center;
   }
